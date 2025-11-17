@@ -111,7 +111,7 @@ class FatTreeController(app_manager.RyuApp):
         ipv4_pkt = pkt.get_protocol(ipv4.ipv4)
         src_ip = ipv4_pkt.src
         dst_ip = ipv4_pkt.dst
-
+        parser = datapath.ofproto_parser
         if dst_ip in self.arp_table:
             dst_mac = self.arp_table[dst_ip]
             match = parser.OFPMatch(eth_type=ether_types.ETH_TYPE_IP, ipv4_dst=dst_ip)
